@@ -1,0 +1,32 @@
+# Shared benchmark inputs and local release binaries
+/resources/
+/final/
+*.exe
+
+# Build artefacts and the one recorded tuning run
+/source/build/*
+!/source/build/tune2.csv
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+*.gcda
+*.gcno
+*.profraw
+*.profdata
+
+# Match output and logs
+*.pgn
+*.log
+
+# Large tuning / temp data
+*.bin
+*.epd.gz
+*.tmp
+
+# Editor / OS noise
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,57 @@
+GPT-6 chess 24hrs / king7
+Validation at 10+0.1, 256 MB, 16-ply UHO openings with colors reversed
+
+source/tests/king7ladder.log
+Results of king7 vs stash37 (10+0.1, NULL - 1t, 256MB, UHO.pgn):
+Elo: 93.76 +/- 17.96, nElo: 148.78 +/- 27.13
+LOS: 100.00 %, DrawRatio: 43.17 %, PairsRatio: 5.17
+Games: 630, Wins: 304, Losses: 138, Draws: 188, Points: 398.0 (63.17 %)
+Ptnml(0-2): [2, 27, 136, 103, 47], WL/DD Ratio: 3.69
+Finished match
+Total Time: 01:01:33 (hours:minutes:seconds)
+
+source/tests/final_koivisto.log
+Results of final vs koivisto (10+0.1, NULL - 1t, 256MB, UHO.pgn):
+Elo: -137.78 +/- 13.59, nElo: -242.09 +/- 21.53
+LOS: 0.00 %, DrawRatio: 26.60 %, PairsRatio: 0.09
+Games: 1000, Wins: 113, Losses: 490, Draws: 397, Points: 311.5 (31.15 %)
+Ptnml(0-2): [69, 269, 133, 28, 1], WL/DD Ratio: 1.66
+Finished match
+Total Time: 01:00:30 (hours:minutes:seconds)
+
+source/tests/final_stash37.log
+Results of final vs stash37 (10+0.1, NULL - 1t, 256MB, UHO.pgn):
+Elo: 118.33 +/- 15.93, nElo: 172.82 +/- 21.53
+LOS: 100.00 %, DrawRatio: 31.80 %, PairsRatio: 5.69
+Games: 1000, Wins: 502, Losses: 174, Draws: 324, Points: 664.0 (66.40 %)
+Ptnml(0-2): [7, 44, 159, 194, 96], WL/DD Ratio: 2.70
+Finished match
+Total Time: 00:55:57 (hours:minutes:seconds)
+
+source/tests/anchors.log
+Results of koivisto vs stash37 (10+0.1, 1t, 256MB, UHO.pgn):
+Elo: 238.80 +/- 19.46, nElo: 398.51 +/- 24.08
+LOS: 100.00 %, DrawRatio: 14.00 %, PairsRatio: 48.14
+Games: 800, Wins: 528, Losses: 51, Draws: 221, Points: 638.5 (79.81 %)
+Ptnml(0-2): [0, 7, 56, 190, 147], WL/DD Ratio: 3.67
+Finished match
+Total Time: 00:50:48 (hours:minutes:seconds)
+
+king7ladder | king7 | 630 games | 315 white | 304 W, 138 L, 188 D | 398 points | 93.76 Elo | 0 abnormal terminations
+final_stash37 | final | 1000 games | 500 white | 502 W, 174 L, 324 D | 664 points | 118.33 Elo | 0 abnormal terminations
+final_koivisto | final | 1000 games | 500 white | 113 W, 490 L, 397 D | 311.5 points | -137.78 Elo | 0 abnormal terminations
+anchors | koivisto | 800 games | 400 white | 528 W, 51 L, 221 D | 638.5 points | 238.8 Elo | 0 abnormal terminations
+Final executable SHA-256 D729FF4E62799D28A307C6364217BDCA66A3F2FDD1F1EEF1108C482A35549857
+Embedded weights SHA-256 D530218423E066CEA539FD9C3E2CBB330A5911270F731CE4A8E787715AD9A9D3
+2026-12-16T22:49:39.0395194-05:00
+4 pings, 60 s, info depth 28 seldepth 43 score cp 14 nodes 94312902 nps 1937843 time 48669 pv f1e2 g7g6 c1e3 f8g7 e1g1 e8g8 d1d2 f8e8 f2f3 d8c7 a2a4 b8c6 f1d1 c8d7 d4c6 b7c6 e2c4 d7c8 h2h3 a8b8 b2b3 d6d5 e4d5 c6d5 c4d5 e7e6
+8 pings, 120 s, info depth 32 seldepth 47 score cp 15 nodes 238287057 nps 1987580 time 119888 pv c1e3 e7e5 d4b3 f8e7 f1e2 c8e6 e1g1 e8g8 d1d2 b8d7 a2a4 d8c7 a4a5 c7c6 e2f3 f8c8 h2h3 h7h6 f1d1 a8b8 a1a4 c6c7 f3e2 c7c6 f2f3 d7c5 b3c5 d6c5
+12 pings, 180 s, info depth 34 seldepth 46 score cp 16 nodes 287023873 nps 1998522 time 143618 pv c1e3 e7e5 d4b3 f8e7 f1e2 c8e6 e1g1 e8g8 d1d2 b8d7 a2a4 d8c7 a4a5 c7c6 e2f3 f8c8 h2h3 h7h6 f1c1 c6c7 c1d1 c7c6 a1a4 g8f8 f3e2 c6c7 a4a1 c7c6 f2f3 c6c7 b3c1 f8g8 c1b3 f6h5
+16 pings, 240 s, info depth 35 seldepth 48 score cp 11 nodes 455476424 nps 2015105 time 226031 pv c1e3 e7e5 d4b3 f8e7 f1e2 c8e6 e1g1 e8g8 d1d2 b8d7 a2a4 d8c7 a4a5 c7c6 e2f3 f8c8 f1c1 a8b8 h2h3 h7h6 a1a4 c6c7 c3d5 f6d5 e4d5 e6f5 c2c4 f5g6 f3e2 c7d8 a4a1 f7f5 f2f4 g6f7 f4e5
+20 pings, 300 s, info depth 35 seldepth 48 score cp 11 nodes 455476424 nps 2015105 time 226031 pv c1e3 e7e5 d4b3 f8e7 f1e2 c8e6 e1g1 e8g8 d1d2 b8d7 a2a4 d8c7 a4a5 c7c6 e2f3 f8c8 f1c1 a8b8 h2h3 h7h6 a1a4 c6c7 c3d5 f6d5 e4d5 e6f5 c2c4 f5g6 f3e2 c7d8 a4a1 f7f5 f2f4 g6f7 f4e5
+24 pings, 360 s, info depth 35 seldepth 48 score cp 11 nodes 455476424 nps 2015105 time 226031 pv c1e3 e7e5 d4b3 f8e7 f1e2 c8e6 e1g1 e8g8 d1d2 b8d7 a2a4 d8c7 a4a5 c7c6 e2f3 f8c8 f1c1 a8b8 h2h3 h7h6 a1a4 c6c7 c3d5 f6d5 e4d5 e6f5 c2c4 f5g6 f3e2 c7d8 a4a1 f7f5 f2f4 g6f7 f4e5
+28 pings, 420 s, info depth 36 seldepth 50 score cp 10 nodes 777219201 nps 2025733 time 383673 pv c1e3 e7e5 d4b3 c8e6 h2h3 b8d7 g2g4 a8c8 d1d3 h7h6 e1c1 b7b5 c1b1 f8e7 c3d5 e6d5 e4d5 c8c4 d3e2 c4a4 e2f3 e8g8 h1g1 f6h7 f1d3 e7g5 d3h7 g8h7 e3g5 d8g5
+32 pings, 480 s, info depth 37 seldepth 55 score cp 11 nodes 908311008 nps 2027231 time 448055 pv c1e3 e7e5 d4b3 c8e6 h2h3 b8d7 g2g4 a8c8 d1d3 d7b6 g4g5 f6h5 f1e2 h5f4 e3f4 e5f4 d3d4 b6d7 e1c1 d8g5 e2g4 f8e7 d4a7 f4f3 c1b1 e8g8 a7b7 d7c5 b3c5 c8c5 h1g1 g5h4 g4e6 f7e6 b7d7 h4f6 g1g3
+36 pings, 540 s, info depth 37 seldepth 55 score cp 11 nodes 908311008 nps 2027231 time 448055 pv c1e3 e7e5 d4b3 c8e6 h2h3 b8d7 g2g4 a8c8 d1d3 d7b6 g4g5 f6h5 f1e2 h5f4 e3f4 e5f4 d3d4 b6d7 e1c1 d8g5 e2g4 f8e7 d4a7 f4f3 c1b1 e8g8 a7b7 d7c5 b3c5 c8c5 h1g1 g5h4 g4e6 f7e6 b7d7 h4f6 g1g3
+39 successful pings, 585.0075359 s, bestmove c1e3, stop 0.9562 ms
+2026-12-16T22:59:24.0680917-05:00
