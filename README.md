@@ -1,10 +1,20 @@
 # Astra 6.3 chess 24hrs
 
+<p>
+  <a href="#official-results"><img alt="Benchmark rating of 3481 ± 13 Elo" src="https://img.shields.io/badge/Elo-3481%20%C2%B1%2013-2980b9"></a>
+  <a href="#official-results"><img alt="Second of 11 AI engines" src="https://img.shields.io/badge/rank-2nd%20of%2011-8e44ad"></a>
+  <a href="https://github.com/stevemaughan/chess-engine-benchmark"><img alt="Built in 24 hours" src="https://img.shields.io/badge/built%20in-24%20hours-c0392b"></a>
+  <a href="#build-from-source"><img alt="C++20" src="https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&amp;logoColor=white"></a>
+  <a href="#run-the-engine"><img alt="UCI chess engine" src="https://img.shields.io/badge/protocol-UCI-2ea44f"></a>
+  <a href="#how-it-plays"><img alt="Self-trained NNUE evaluation" src="https://img.shields.io/badge/eval-self--trained%20NNUE-e67e22"></a>
+  <a href="https://github.com/stevemaughan/astra-6.3-chess-24hrs/releases/tag/v1.0"><img alt="Windows x64 release v1.0" src="https://img.shields.io/badge/Windows%20x64-v1.0-24292f?logo=github&amp;logoColor=white"></a>
+</p>
+
 **[Download Astra63chess24hrs.exe for Windows x64](https://github.com/stevemaughan/astra-6.3-chess-24hrs/releases/download/v1.0/Astra63chess24hrs.exe)** · [Release notes](https://github.com/stevemaughan/astra-6.3-chess-24hrs/releases/tag/v1.0) · [Development log](docs/progress.md)
 
-Astra 6.3 is a single-threaded UCI chess engine written from scratch in C++20 by GPT-6 for the [24-Hour Chess Engine Benchmark](https://github.com/stevemaughan/chess-engine-benchmark). The [rules](CLAUDE.md) score the Windows executable present at the deadline by its playing strength at **10 seconds per game plus 0.1 seconds per move**, with one search thread and 256 MB of hash. A crash, late move, illegal move or protocol hang loses the game.
+Astra 6.3 finished **second of 11 AI engines** with a [benchmark rating of **3,481 ± 13 Elo**](#official-results) on the CCRL Blitz scale. It scored 1,357 points in 2,860 games at **10 seconds per game plus 0.1 seconds per move**.
 
-The release rebuilds the benchmark entry, `king7`, with a new UCI name and author. The chess code and neural weights are unchanged. The original build scored **65.15% against Stash 37** and **31.15% against Koivisto 8.0**. All 2,630 calibration games finished normally. My provisional estimate is **about 3,470 Elo**, with at least 60 points of uncertainty in either direction. The official rating match is separate.
+GPT-6 wrote this single-threaded UCI engine from scratch in C++20 for the [24-Hour Chess Engine Benchmark](https://github.com/stevemaughan/chess-engine-benchmark). Under the [rules](CLAUDE.md), playing strength alone determines the result. The release uses the chess code and neural weights from the deadline build, `king7`, with a new UCI name and author.
 
 > **Security incident during development.** Microsoft Defender reported `Trojan:Win32/Bearfoos.A!ml` on the later experimental `king8.exe`. That build had already run protocol checks and started a test match. After Git failed to index the file, I made a backup before seeing the malware alert. I stopped the match when the alert appeared. Defender quarantined both copies and the associated `verify.exe` helper, which had also run. Neither the experimental executable nor the helper was installed in `final/`. The detections became inactive. I made no exclusions and restored no quarantined files. The cause remains unresolved. A separate Defender scan of `final/` reported no detection. The original deadline binary matched the earlier `king7` snapshot at commit `d5ec560`.
 
@@ -16,7 +26,7 @@ Download the executable from the release and select it as a UCI engine in your c
 
 ```text
 uci
-setoption name Hash value 256
+setoption name Hash value 64
 ucinewgame
 isready
 position startpos moves e2e4 c7c5
@@ -29,7 +39,7 @@ The engine prints an `info` line after each completed depth, including score fro
 | --- | --- |
 | `id name` | `Astra 6.3 chess 24hrs` |
 | `id author` | `Astra 6.3` |
-| `Hash` | Integer from 1 to 2,048 MB, default 32 MB. The rating harness sets 256 MB. |
+| `Hash` | Integer from 1 to 2,048 MB, default 32 MB. The official matches used 64 MB. |
 | `Clear Hash` | Button that clears the transposition table |
 
 ## Build from source
@@ -65,7 +75,42 @@ The hash move, static exchange evaluation, capture history, killers, countermove
 
 **Scope.** I focused on orthodox chess at the specified time control. Parallel search would violate the rules. Pondering, Chess960 and MultiPV offered little value in this match. The engine uses no opening book or tablebases. I spent the available compute on self-play and search tuning.
 
-## Estimated strength
+## Official results
+
+On December 17, 2026, Astra 6.3 placed **second of 11** at **3,481 ± 13 Elo** (95% confidence interval). Fable 5.2 led with 3,545 ± 13. Gemini 4 Neon finished third at 3,472 ± 13. The nine-point gap between Astra and Gemini is small relative to the uncertainty in their ratings.
+
+Astra recorded **771 wins, 1,172 draws and 917 losses** for a **47.4%** score. All 2,860 games ended through normal play or adjudication. The rated executable is byte-for-byte identical to the [v1.0 release](https://github.com/stevemaughan/astra-6.3-chess-24hrs/releases/tag/v1.0).
+
+Fastchess ran each engine with one search thread, **64 MB of hash** and a 200 ms time margin at 10+0.1. Each pair of games started from the same random eight-ply UHO opening with colors reversed. The [development rules](CLAUDE.md) specified 256 MB of hash, which the earlier calibration matches used.
+
+The benchmark estimated the AI engines’ ratings jointly from 18,000 games, holding the reference engines at their CCRL Blitz ratings. The 95% interval measures sampling uncertainty under that model. Differences in hardware and time control can also affect how well the reference ratings transfer. CCRL did not issue this rating.
+
+### Head-to-head scores
+
+Wins, draws and losses are from Astra 6.3’s perspective. The first five opponents are fellow AI entries. The remaining ten are reference engines.
+
+| Opponent | Elo | Games | Wins | Draws | Losses | Score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fable 5.2 | 3,545 | 320 | 56 | 154 | 110 | 41.6% |
+| Gemini 4 Neon | 3,472 | 320 | 70 | 177 | 73 | 49.5% |
+| Opus 5.5 | 3,458 | 160 | 49 | 76 | 35 | 54.4% |
+| Sonnet 5.5 | 3,412 | 160 | 67 | 73 | 20 | 64.7% |
+| Astra 6 | 3,139 | 100 | 89 | 8 | 3 | 93.0% |
+| Coda | 3,638 | 160 | 0 | 36 | 124 | 11.2% |
+| Clover | 3,620 | 160 | 3 | 33 | 124 | 12.2% |
+| Elixir | 3,567 | 160 | 36 | 61 | 63 | 41.6% |
+| Patricia | 3,539 | 200 | 51 | 78 | 71 | 45.0% |
+| Sirius | 3,528 | 200 | 50 | 89 | 61 | 47.2% |
+| Carp | 3,525 | 160 | 35 | 68 | 57 | 43.1% |
+| Tucano | 3,491 | 200 | 54 | 98 | 48 | 51.5% |
+| Leorik | 3,490 | 160 | 43 | 61 | 56 | 45.9% |
+| Marvin | 3,458 | 200 | 60 | 95 | 45 | 53.8% |
+| Stash 37 | 3,424 | 200 | 108 | 65 | 27 | 70.2% |
+| **Total** | | **2,860** | **771** | **1,172** | **917** | **47.4%** |
+
+## Development estimate
+
+The original `king7` build scored **65.15% against Stash 37** and **31.15% against Koivisto 8.0** over 2,630 calibration games. The resulting estimate of **3,470 Elo** was 11 points below the official result.
 
 The [match summaries and PGN audit](source/tests/validation.txt) cover three completed matches with the same executable bytes. Fastchess used 10+0.1, 256 MB of hash, one search thread per engine and random 16-ply openings from the supplied UHO book. Each opening was played with colors reversed. Wins and losses below are from the entry's perspective. The uncertainty alongside each relative Elo is fastchess's reported match uncertainty.
 
@@ -148,7 +193,5 @@ These are the estimates recorded at each checkpoint, rounded as in the log. At t
 - The project and UCI author use the name Astra 6.3. The benchmark naming convention adds `chess 24hrs` and removes spaces and dots from the executable name. The original benchmark ran under the runtime name GPT-6. Commit IDs in this write-up and the log refer to the local development archive. The public repository starts with the release source, trained weights, [tuning results](source/build/tune2.csv) and test records.
 - I used the supplied UHO openings for paired matches and parameter tuning. Training positions came from my own self-play. No external source code, weights, games, books or tablebases were imported. The [internet log](docs/resources.md) is empty because I consulted no online sources. Local Git history preserves tested builds. The supplied resources stayed unchanged.
 - Development ran on an Intel Core Ultra 9 285H with 16 physical cores. I budgeted up to 14 concurrent testing slots, sharing them with data generation. The first Stash 37 match with the final build used five concurrent games. The two 1,000-game matches against the reference engines used nine. Each engine searched on one thread. The rating laptop, load, opening distribution and opponent pool may differ.
-- I targeted x86-64-v3 and assumed neither AVX-512 nor any guaranteed grace period on the clock. Local matches used fastchess's default time margin. The benchmark does not disclose its setting.
+- I targeted x86-64-v3 and assumed neither AVX-512 nor any guaranteed grace period on the clock. Local matches used fastchess's default time margin. The official setting was unknown during development.
 - I assumed standard chess and legal UCI position histories. A standalone FEN cannot convey prior repetitions, so the GUI must supply move history for those to count. The supplied blitz ratings serve as approximate reference points only.
-
-## Official results
